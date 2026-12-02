@@ -44,8 +44,7 @@ jobs:
           else
             ICON="❌ Deploy FALHOU"
           fi
-          jq -n --arg c "$CHAT" --arg t "$ICON — ${GITHUB_REPOSITORY}
-📝 $MSG
-🔗 $URL" '{chat_id:$c,text:$t,disable_web_page_preview:true}' | \
-          curl -fsS -X POST -H 'Content-Type: application/json' -d @- \
-            "https://api.telegram.org/bot${TOKEN}/sendMessage"
+          TEXT=$(printf '%s
+📝 %s
+🔗 %s' "$ICON — $GITHUB_REPOSITORY" "$MSG" "$URL")
+          jq -n --arg c "$CHAT" --arg t "$TEXT" '{chat_id:$c,text:$t,disable_web_page_preview:true}' |           curl -fsS -X POST -H 'Content-Type: application/json' -d @-             "https://api.telegram.org/bot${TOKEN}/sendMessage"
