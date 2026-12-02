@@ -29,7 +29,7 @@ jobs:
         run: |
           curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -H "Content-Type: application/json" \
-            -d "{\"chat_id\":\"${TELEGRAM_CHAT_ID}\",\"parse_mode\":\"HTML\",\"disable_web_page_preview\":true,\"text\":\"ðŸš€ <b>Deploy OK â€” ${{ github.repository }}</b>\nðŸ“Œ Branch: <code>${{ github.ref_name }}</code>\nðŸ“ Commit: <code>${{ github.event.head_commit.message }}</code>\nðŸ”— <a href=\\\"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\\\">Ver Action</a>\"}"
+            -d "{\"chat_id\":\"${TELEGRAM_CHAT_ID}\",\"parse_mode\":\"HTML\",\"disable_web_page_preview\":true,\"text\":\"🚀 <b>Deploy OK — ${{ github.repository }}</b>\n📌 Branch: <code>${{ github.ref_name }}</code>\n📝 Commit: <code>${{ github.event.head_commit.message }}</code>\n🔗 <a href=\\\"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\\\">Ver Action</a>\"}"
 
       - name: Notify Telegram on failure
         if: failure()
@@ -39,4 +39,4 @@ jobs:
         run: |
           curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -H "Content-Type: application/json" \
-            -d "{\"chat_id\":\"${TELEGRAM_CHAT_ID}\",\"parse_mode\":\"HTML\",\"disable_web_page_preview\":true,\"text\":\"âŒ <b>Deploy FALHOU â€” ${{ github.repository }}</b>\nðŸ“Œ Branch: <code>${{ github.ref_name }}</code>\nðŸ”— <a href=\\\"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\\\">Ver erro</a>\"}"
+            -d "{\"chat_id\":\"${TELEGRAM_CHAT_ID}\",\"parse_mode\":\"HTML\",\"disable_web_page_preview\":true,\"text\":\"❌ <b>Deploy FALHOU — ${{ github.repository }}</b>\n📌 Branch: <code>${{ github.ref_name }}</code>\n🔗 <a href=\\\"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\\\">Ver erro</a>\"}"
