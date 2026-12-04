@@ -31,6 +31,18 @@ def criar_paciente(db: Session, nome: str, observacao: str = None):
 
         db.add(retirada)
 
+    if hoje.year < 2027:
+        for mes in range(1, 13):
+            retirada = RetiradaMensal(
+                paciente_id=paciente.id,
+                ano=2027,
+                mes=mes,
+                data_prevista=None,
+                data_retirada=None,
+                ok=False
+            )
+            db.add(retirada)
+
     db.commit()
 
     return paciente
